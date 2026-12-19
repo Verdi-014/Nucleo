@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildTodayPlan, type PlanTask, type TodayInput } from "@/lib/domain/today-rules";
+import { isHighLoad, buildTodayPlan, type PlanTask, type TodayInput } from "@/lib/domain/today-rules";
 
 const today = "2026-12-16"; // miércoles
 const task = (id: string, o: Partial<PlanTask> = {}): PlanTask => ({
@@ -82,5 +82,14 @@ describe("buildTodayPlan", () => {
     expect(
       buildTodayPlan({ ...base, today: "2026-12-20", nextWeekOverloaded: true }).messages.map((m) => m.key),
     ).toContain("sundayOverload");
+  });
+});
+
+describe("isHighLoad", () => {
+  it("needs 3 of the last 4 days with stress >= 4", () => {
+    expect(isHighLoad([4, 5, null, 4])).toBe(true);
+    expect(isHighLoad([5, 5, 2, 3])).toBe(false);
+    expect(isHighLoad([5, 5, 5, 1, 1])).toBe(false); // only the last 4 count
+    expect(isHighLoad([])).toBe(false);
   });
 });

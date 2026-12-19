@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
-import { Download, Trash2, Sparkles, BarChart3 } from "lucide-react";
+import { Download, Trash2, Sparkles, BarChart3, ChevronRight } from "lucide-react";
 import { Card, CardTitle, PageHeader } from "@/components/ui/card";
 import { GoalsForm, PreferencesForm } from "@/features/perfil/forms";
 import { SignOutButton } from "@/features/auth/sign-out-button";
@@ -23,6 +23,11 @@ export default async function ProfilePage() {
           <CardTitle>{t("profile.goals")}</CardTitle>
           <GoalsForm profile={profile} />
         </Card>
+        <Link href="/perfil/estadisticas" className="flex items-center gap-3 rounded-[var(--radius-card)] border border-border bg-surface p-5 hover:border-border-strong">
+          <BarChart3 className="size-5 text-perfil" strokeWidth={1.75} aria-hidden />
+          <span className="flex-1 font-medium">{t("profile.stats")}</span>
+          <ChevronRight className="size-4 text-muted" aria-hidden />
+        </Link>
         <Card>
           <CardTitle>{t("profile.account")}</CardTitle>
           <dl className="mb-4 grid gap-2 text-sm sm:grid-cols-[10rem_1fr]">
@@ -33,7 +38,6 @@ export default async function ProfilePage() {
           </dl>
           <ul className="flex flex-col divide-y divide-border border-y border-border text-sm">
             {[
-              { icon: BarChart3, label: t("profile.stats"), phase: 5 },
               { icon: Sparkles, label: t("profile.subscription"), phase: 7 },
               { icon: Download, label: t("profile.exportData"), phase: 7 },
               { icon: Trash2, label: t("profile.deleteAccount"), phase: 7 },

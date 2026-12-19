@@ -59,6 +59,12 @@ export const RULES = {
 const round5 = (n: number) => Math.max(0, Math.round(n / 5) * 5);
 
 /** Reglas deterministas que conectan sueño/ánimo/estrés, tareas y exámenes. */
+/** Modo carga alta: estrés ≥ 4 en al menos 3 de los últimos 4 días (lista ordenada, el último es hoy). */
+export function isHighLoad(recentStress: (number | null)[]): boolean {
+  const window = recentStress.slice(-RULES.highStressWindow);
+  return window.filter((s) => s != null && s >= RULES.highStress).length >= RULES.highStressDays;
+}
+
 export function buildTodayPlan(input: TodayInput): TodayPlan {
   const { today } = input;
   const messages: RuleMessage[] = [];
@@ -70,8 +76,7 @@ export function buildTodayPlan(input: TodayInput): TodayPlan {
     (input.energy != null && input.energy <= RULES.lowMoodOrEnergy);
 
   // 2. Estrés alto varios días → modo carga alta.
-  const window = input.recentStress.slice(-RULES.highStressWindow);
-  const highLoad = window.filter((s) => s != null && s >= RULES.highStress).length >= RULES.highStressDays;
+  const highLoad = isHighLoad(input.recentStress);
 
   let capacity = input.freeMinutesToday;
   if (lowEnergy) capacity *= RULES.lowEnergyCapacity;

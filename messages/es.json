@@ -232,7 +232,7 @@
     "sleepSummary": "{hours} h de sueño"
   },
   "crisis": {
-    "title": "No tienes que pasar por esto solo",
+    "title": "No tienes que pasar por esto sin ayuda",
     "body": "Lo que has escrito suena muy duro. Si piensas en hacerte daño, habla ahora con alguien: la línea 024 atiende 24 horas, es gratuita y confidencial. Si hay peligro inmediato, llama al 112.",
     "call024": "Llamar al 024",
     "more": "Más recursos de ayuda"
@@ -587,5 +587,270 @@
       "weekOf": "Semana del {date}",
       "focusWas": "Foco: {focus}"
     }
+  },
+  "wellness": {
+    "nav": {
+      "title": "Bienestar",
+      "summary": "Resumen",
+      "physical": "Física",
+      "mental": "Mental",
+      "breathing": "Respiración",
+      "breaks": "Pausas",
+      "journal": "Diario"
+    },
+    "disclaimer": "Núcleo te ayuda a observar tus hábitos y tu energía. No es terapia, ni diagnóstico, ni sustituye a un profesional sanitario.",
+    "helpLink": "Recursos de ayuda",
+    "highLoad": {
+      "title": "Modo carga alta",
+      "body": "Llevas varios días con el estrés alto. Hoy tu plan tiene menos bloques y más pausas. Si te sientes desbordado/a, hablarlo con alguien ayuda.",
+      "breathe": "Respirar un minuto",
+      "review": "Ver el plan de hoy",
+      "help": "Pedir ayuda"
+    },
+    "summary": {
+      "today": "Hoy",
+      "checkin": "Check-in",
+      "checkinValue": "Ánimo {mood} · Energía {energy} · Estrés {stress}",
+      "doCheckin": "Hacerlo ahora",
+      "sleep": "Sueño",
+      "water": "Vasos de agua",
+      "breaks": "Pausas activas",
+      "sleepWeek": "Sueño (7 días)",
+      "moodWeek": "Ánimo (7 días)",
+      "links": {
+        "mental": {
+          "title": "Salud mental",
+          "desc": "Check-in, historial y modo carga alta"
+        },
+        "physical": {
+          "title": "Salud física",
+          "desc": "Sueño, agua, comidas, movimiento y hábitos"
+        },
+        "breathing": {
+          "title": "Respiración guiada",
+          "desc": "De 1 a 5 minutos para bajar revoluciones"
+        },
+        "breaks": {
+          "title": "Pausas activas",
+          "desc": "Rutinas de 3 a 5 minutos para moverte"
+        },
+        "journal": {
+          "title": "Diario",
+          "desc": "Unas líneas para ordenar la cabeza"
+        }
+      }
+    },
+    "physical": {
+      "water": "Agua",
+      "glasses": "{count, plural, one {# vaso} other {# vasos}}",
+      "waterMore": "Añadir un vaso",
+      "waterLess": "Quitar un vaso",
+      "today": "Registro de hoy",
+      "sleep": "Sueño (horas)",
+      "movement": "Movimiento (min)",
+      "meals": "Comidas principales",
+      "meal": {
+        "breakfast": "Desayuno",
+        "lunch": "Comida",
+        "dinner": "Cena"
+      },
+      "save": "Guardar",
+      "habits": "Hábitos",
+      "week": "Tu semana",
+      "sleepChart": "Horas de sueño",
+      "waterChart": "Vasos de agua",
+      "movementChart": "Minutos de movimiento"
+    },
+    "habits": {
+      "streak": "{days, plural, =0 {Empieza hoy} one {# día de racha} other {# días de racha}}",
+      "weekOf": "Últimos 7 días de {name}",
+      "doneOn": "{name}, {day}",
+      "archive": "Archivar {name}",
+      "empty": "Aún no tienes hábitos. Empieza por uno pequeño.",
+      "kind": "Un día suelto sin marcar no rompe la racha: solo se corta tras dos días seguidos.",
+      "new": "Nuevo hábito",
+      "placeholder": "Leer 10 minutos, estirar…",
+      "add": "Añadir"
+    },
+    "mental": {
+      "checkinTitle": "Check-in de hoy",
+      "checkinIntro": "Un momento para ver cómo estás. Puedes cambiarlo durante el día.",
+      "note": "Nota (opcional)",
+      "noteHint": "Solo la ves tú. Máximo 500 caracteres.",
+      "history": "Últimos 14 días",
+      "day": "Día",
+      "noteCol": "Nota",
+      "more": "Si te viene bien:",
+      "breathe": "respirar un minuto",
+      "journal": "escribir en el diario"
+    },
+    "breathing": {
+      "intro": "Respiración 4-2-6: inspira por la nariz, mantén un instante y suelta el aire despacio. Alargar la espiración ayuda a calmar el cuerpo.",
+      "duration": "Duración",
+      "pattern": "Inspira 4 · mantén 2 · espira 6",
+      "phase": {
+        "inhale": "Inspira",
+        "hold": "Mantén",
+        "exhale": "Espira"
+      },
+      "progress": "Progreso de la sesión",
+      "left": "Quedan {minutes}:{seconds}",
+      "start": "Empezar",
+      "stop": "Parar",
+      "again": "Otra vez",
+      "done": "Bien hecho. Tómate un momento antes de volver."
+    },
+    "breaks": {
+      "title": "Pausas activas",
+      "intro": "Elige una rutina corta. No necesitas material y puedes hacerla junto a la mesa.",
+      "minutes": "{minutes} min",
+      "steps": "Pasos de la rutina",
+      "stepOf": "Paso {current} de {total}",
+      "secondsLeft": "Quedan {seconds} segundos",
+      "pause": "Pausar",
+      "resume": "Seguir",
+      "skip": "Saltar",
+      "cancel": "Salir",
+      "done": "¡Pausa completada!",
+      "doneHint": "Bebe un poco de agua y vuelve con calma.",
+      "back": "Volver a las rutinas",
+      "safety": "Muévete sin dolor. Si algo molesta, sáltalo.",
+      "weekCount": "Esta semana: {count} de {goal} pausas.",
+      "routine": {
+        "unwind": {
+          "name": "Desentumecer",
+          "desc": "Cuello, hombros y muñecas tras mucho rato sentado."
+        },
+        "energize": {
+          "name": "Activar",
+          "desc": "Sube un poco las pulsaciones para despejarte."
+        },
+        "backEyes": {
+          "name": "Espalda y vista",
+          "desc": "Descansa la vista y libera la espalda."
+        }
+      },
+      "step": {
+        "neck": {
+          "name": "Giros de cuello",
+          "how": "Inclina la cabeza despacio hacia cada hombro y luego dibuja medios círculos al frente."
+        },
+        "shoulders": {
+          "name": "Círculos de hombros",
+          "how": "Sube los hombros hacia las orejas y llévalos atrás y abajo, despacio."
+        },
+        "wrists": {
+          "name": "Muñecas y manos",
+          "how": "Abre y cierra las manos y estira cada muñeca con suavidad."
+        },
+        "reach": {
+          "name": "Estirarte hacia arriba",
+          "how": "De pie, entrelaza las manos y estira los brazos hacia el techo."
+        },
+        "twist": {
+          "name": "Giro de tronco",
+          "how": "Con los pies fijos, gira el tronco a un lado y al otro sin forzar."
+        },
+        "march": {
+          "name": "Marcha en el sitio",
+          "how": "Camina sin moverte del sitio subiendo un poco las rodillas."
+        },
+        "armCircles": {
+          "name": "Círculos de brazos",
+          "how": "Brazos en cruz: círculos pequeños hacia delante y luego hacia atrás."
+        },
+        "squats": {
+          "name": "Sentadillas suaves",
+          "how": "Baja como si fueras a sentarte en la silla y vuelve a subir. Puedes tocar la silla."
+        },
+        "calves": {
+          "name": "Elevar talones",
+          "how": "Ponte de puntillas y baja despacio. Apóyate en la mesa si lo necesitas."
+        },
+        "sideBends": {
+          "name": "Inclinaciones laterales",
+          "how": "Un brazo arriba e inclínate hacia el lado contrario. Alterna."
+        },
+        "hips": {
+          "name": "Círculos de cadera",
+          "how": "Manos en la cintura, dibuja círculos amplios con la cadera."
+        },
+        "eyes": {
+          "name": "Regla 20-20-20",
+          "how": "Mira algo lejano (a unos 6 metros) y parpadea con calma."
+        },
+        "chinTucks": {
+          "name": "Barbilla atrás",
+          "how": "Lleva la barbilla hacia atrás haciendo papada, sin bajar la cabeza. Suelta."
+        },
+        "catCow": {
+          "name": "Gato-vaca de pie",
+          "how": "Manos en los muslos: redondea la espalda y luego ábrela llevando el pecho al frente."
+        },
+        "chest": {
+          "name": "Abrir el pecho",
+          "how": "Entrelaza las manos detrás de la espalda y abre el pecho."
+        },
+        "forwardFold": {
+          "name": "Flexión hacia delante",
+          "how": "Con las rodillas algo dobladas, deja caer el tronco y la cabeza. Sube despacio."
+        },
+        "hipFlexor": {
+          "name": "Estirar cadera",
+          "how": "Da un paso largo al frente y baja un poco la cadera. Cambia de lado a mitad."
+        },
+        "breaths": {
+          "name": "Tres respiraciones lentas",
+          "how": "Inspira por la nariz y suelta el aire despacio por la boca."
+        }
+      }
+    },
+    "journal": {
+      "title": "Diario",
+      "label": "¿Qué quieres dejar escrito hoy?",
+      "save": "Guardar",
+      "saved": "Guardado en tu diario",
+      "entries": "Entradas",
+      "empty": "Todavía no has escrito nada.",
+      "delete": "Eliminar entrada",
+      "prompts": [
+        "¿Qué te ha dado energía hoy?",
+        "¿Qué te preocupa y qué parte depende de ti?",
+        "Algo pequeño que ha salido bien.",
+        "¿Qué necesitas mañana para estar un poco mejor?",
+        "¿Con quién te apetece hablar esta semana?",
+        "¿Qué harías hoy si fueras más amable contigo?",
+        "Tres cosas que has notado hoy."
+      ]
+    }
+  },
+  "stats": {
+    "title": "Estadísticas",
+    "subtitle": "Cómo te va en las últimas semanas.",
+    "back": "Volver al perfil",
+    "last28": "Últimos 28 días",
+    "streak": "Racha actual",
+    "days": "{days, plural, one {# día} other {# días}}",
+    "activeDays": "Días activos",
+    "avgSleep": "Sueño medio (h)",
+    "avgMood": "Ánimo medio",
+    "studyWeeks": "Horas de estudio por semana",
+    "tasksWeeks": "Tareas completadas por semana",
+    "weekOf": "Semana del {date}",
+    "advanced": "Estadísticas avanzadas",
+    "proOnly": "Disponibles en el plan Pro.",
+    "seePro": "Ver Pro",
+    "bySubject": "Estudio por asignatura (8 semanas)",
+    "sleepMood": "Sueño y ánimo",
+    "sleepMoodValue": "Los días tras dormir 7 h o más, tu ánimo medio es {enough}; con menos sueño, {little}.",
+    "bestDay": "Tu mejor día para estudiar",
+    "bestDayValue": "Sueles estudiar más los {day}.",
+    "stressTrend": "Tendencia del estrés",
+    "stressDown": "Tu estrés ha bajado de {before} a {after} de media.",
+    "stressUp": "Tu estrés ha subido de {before} a {after} de media. Cuídate estos días.",
+    "stressFlat": "Tu estrés se mantiene estable (alrededor de {after}).",
+    "needMoreData": "Necesito unos días más de datos.",
+    "noData": "Sin datos todavía.",
+    "caveat": "Son patrones de tus propios registros, no conclusiones médicas."
   }
 }
