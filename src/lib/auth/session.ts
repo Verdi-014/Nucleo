@@ -49,10 +49,17 @@ export async function requireReadyUser() {
   return { user, profile };
 }
 
-/** Para Server Actions: exige sesión y devuelve el cliente ya creado. */
+export const isReady = (p: Profile | null): p is Profile =>
+  !!p && !!p.birthdate && !!p.terms_accepted_at && !!p.health_data_consent_at && p.consent_status !== "pending";
+
+/**
+ * Para Server Actions y rutas: exige sesión y una cuenta lista (perfil completo y,
+ * si es menor, consentimiento del tutor). Devuelve el cliente ya creado.
+ */
 export async function requireUser() {
   const user = await getUser();
   if (!user) throw new Error("UNAUTHENTICATED");
+  if (!isReady(await getProfile())) throw new Error("ACCOUNT_NOT_READY");
   const supabase = await createClient();
   return { user, supabase };
 }

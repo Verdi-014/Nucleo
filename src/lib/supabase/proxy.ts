@@ -38,6 +38,11 @@ export async function updateSession(request: NextRequest) {
   const path = request.nextUrl.pathname;
   const isPublic = path === "/" || PUBLIC_PREFIXES.some((p) => path.startsWith(p));
 
+  if (!isAuthed && !isPublic && path.startsWith("/api/")) {
+    // La API responde con JSON, no con una redirección a la pantalla de entrada.
+    return NextResponse.json({ error: "unauthenticated" }, { status: 401, headers: { "Cache-Control": "no-store" } });
+  }
+
   if (!isAuthed && !isPublic) {
     const url = request.nextUrl.clone();
     url.pathname = "/entrar";

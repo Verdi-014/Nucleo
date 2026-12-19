@@ -79,3 +79,16 @@ export async function saveGoals(_prev: SaveState, fd: FormData): Promise<SaveSta
   revalidatePath("/perfil");
   return { ok: true, at: Date.now() };
 }
+
+/** Consentimiento específico para enviar contenido a la IA (Anthropic) al usar funciones Pro. */
+export async function setAiConsent(enabled: boolean): Promise<SaveState> {
+  if (typeof enabled !== "boolean") return { error: "invalid" };
+  const { supabase, user } = await requireUser();
+  const { error } = await supabase.from("profiles").update({ ai_consent_at: enabled ? new Date().toISOString() : null }).eq("id", user.id);
+  if (error) {
+    log.error("profile.ai_consent_failed", error);
+    return { error: "generic" };
+  }
+  revalidatePath("/", "layout");
+  return { ok: true, at: Date.now() };
+}

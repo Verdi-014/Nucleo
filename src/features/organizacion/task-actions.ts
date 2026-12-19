@@ -185,3 +185,21 @@ export async function saveWeeklyReview(_p: ActionResult, fd: FormData): Promise<
   revalidate();
   return ok();
 }
+
+const newTasksSchema = z.array(z.object({
+  title: z.string().trim().min(1).max(200),
+  due_on: isoDate.nullable(),
+  priority: z.number().int().min(1).max(3),
+  estimated_min: z.number().int().min(0).max(960).nullable(),
+})).min(1).max(10);
+
+/** Guarda las tareas propuestas por la captura inteligente tras revisarlas el usuario. */
+export async function createTasks(tasks: z.input<typeof newTasksSchema>): Promise<ActionResult> {
+  const p = newTasksSchema.safeParse(tasks);
+  if (!p.success) return fail("invalid");
+  const { supabase } = await requireUser();
+  const { error } = await supabase.from("tasks").insert(p.data.map((t) => ({ ...t, status: t.due_on ? "todo" : "inbox" })));
+  if (error) return fail();
+  revalidate();
+  return ok({ count: p.data.length });
+}

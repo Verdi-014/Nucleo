@@ -8,16 +8,19 @@ import { Input } from "@/components/ui/field";
 import { SubmitButton } from "@/components/ui/submit-button";
 import { parseQuickCapture } from "@/lib/domain/quick-capture";
 import { quickCapture } from "../task-actions";
+import { AiCapture } from "@/features/ia/ai-capture";
+import { cn } from "@/lib/cn";
 
 const fmt = (iso: string) =>
   new Intl.DateTimeFormat("es-ES", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(`${iso}T12:00:00Z`));
 
 /** Botón flotante + diálogo de captura rápida. Atajo: Ctrl/⌘ + K. */
-export function QuickCapture({ today }: { today: string }) {
+export function QuickCapture({ today, pro, consent }: { today: string; pro: boolean; consent: boolean }) {
   const t = useTranslations("org.capture");
   const ref = useRef<HTMLDialogElement>(null);
   const [text, setText] = useState("");
   const [last, setLast] = useState<string | null>(null);
+  const [mode, setMode] = useState<"quick" | "ai">("quick");
   const parsed = text.trim() ? parseQuickCapture(text, today) : null;
 
   const open = () => {
@@ -62,6 +65,20 @@ export function QuickCapture({ today }: { today: string }) {
               <X className="size-4" aria-hidden />
             </button>
           </div>
+          <div role="tablist" aria-label={t("modes")} className="flex gap-1 rounded-lg bg-surface-2 p-1 text-sm">
+            {(["quick", "ai"] as const).map((m) => (
+              <button key={m} type="button" role="tab" aria-selected={mode === m} onClick={() => setMode(m)}
+                className={cn("flex-1 rounded-md px-3 py-1.5", mode === m ? "bg-surface font-medium shadow-sm" : "text-muted")}>
+                {t(`mode.${m}`)}
+              </button>
+            ))}
+          </div>
+          {mode === "ai" ? (
+            <>
+              <AiCapture pro={pro} consent={consent} onSaved={(n) => setLast(t("savedMany", { count: n }))} />
+              {last && <p className="text-sm text-success" role="status">{last}</p>}
+            </>
+          ) : (
           <ActionForm
             action={quickCapture}
             resetOnSuccess
@@ -90,6 +107,7 @@ export function QuickCapture({ today }: { today: string }) {
             </p>
             <div className="flex justify-end"><SubmitButton>{t("add")}</SubmitButton></div>
           </ActionForm>
+          )}
         </div>
       </dialog>
     </>

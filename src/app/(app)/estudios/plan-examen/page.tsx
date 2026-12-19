@@ -8,6 +8,8 @@ import { ExamPlanner, type PlannerExam } from "@/features/estudios/ui/exam-plann
 import { BlockCheck } from "@/features/estudios/ui/block-check";
 import { deleteStudyBlock } from "@/features/estudios/actions";
 import { userToday } from "@/lib/today";
+import { isPro } from "@/lib/auth/plan";
+import { AiPlan } from "@/features/ia/ai-plan";
 
 export const metadata = { title: "Plan de examen" };
 
@@ -43,6 +45,7 @@ export default async function ExamPlanPage() {
         <p className="mb-4 text-sm text-muted">{t("intro")}</p>
         <ExamPlanner exams={plannerExams} today={today} free={profile.free_minutes} committed={committed} />
       </Card>
+      <AiPlan exams={plannerExams.map((e) => ({ id: e.id, label: `${e.subject} · ${e.title}` }))} pro={await isPro()} consent={!!profile.ai_consent_at} />
       <Card>
         <CardTitle>{t("scheduled")}</CardTitle>
         {byExam.size ? (

@@ -4,6 +4,7 @@ import { Download, Trash2, Sparkles, BarChart3, ChevronRight } from "lucide-reac
 import { Card, CardTitle, PageHeader } from "@/components/ui/card";
 import { GoalsForm, PreferencesForm } from "@/features/perfil/forms";
 import { SignOutButton } from "@/features/auth/sign-out-button";
+import { AiConsentToggle } from "@/features/perfil/ai-consent";
 import { requireReadyUser } from "@/lib/auth/session";
 
 export const metadata = { title: "Perfil" };
@@ -22,6 +23,10 @@ export default async function ProfilePage() {
         <Card>
           <CardTitle>{t("profile.goals")}</CardTitle>
           <GoalsForm profile={profile} />
+        </Card>
+        <Card>
+          <CardTitle>{t("ai.consent.title")}</CardTitle>
+          <AiConsentToggle consent={!!profile.ai_consent_at} />
         </Card>
         <Link href="/perfil/estadisticas" className="flex items-center gap-3 rounded-[var(--radius-card)] border border-border bg-surface p-5 hover:border-border-strong">
           <BarChart3 className="size-5 text-perfil" strokeWidth={1.75} aria-hidden />

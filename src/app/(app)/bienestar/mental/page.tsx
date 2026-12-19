@@ -5,6 +5,8 @@ import { requireReadyUser } from "@/lib/auth/session";
 import { getRecentWellness } from "@/features/bienestar/queries";
 import { CheckinForm } from "@/features/bienestar/ui/checkin-form";
 import { HighLoadBanner } from "@/features/bienestar/ui/high-load";
+import { AiReflection } from "@/features/ia/ai-reflection";
+import { isPro } from "@/lib/auth/plan";
 
 export const metadata = { title: "Salud mental" };
 
@@ -39,6 +41,7 @@ export default async function MentalPage() {
         <p className="mb-4 text-sm text-muted">{t("checkinIntro")}</p>
         <CheckinForm values={today} />
       </Card>
+      <AiReflection pro={await isPro()} consent={!!profile.ai_consent_at} hasCheckin={!!today} />
       <Card>
         <CardTitle>{t("history")}</CardTitle>
         <div className="overflow-x-auto">

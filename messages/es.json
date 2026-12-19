@@ -427,8 +427,82 @@
     }
   },
   "ai": {
-    "proOnly": "Resumir, generar preguntas y flashcards con IA está en el plan Pro.",
-    "seePro": "Ver Pro"
+    "proOnly": "Esta función con IA está incluida en el plan Pro.",
+    "seePro": "Ver Pro",
+    "badge": "IA",
+    "consentNeeded": "Para usar la IA necesitamos tu permiso: el contenido necesario (por ejemplo, la nota o el texto) se envía a Anthropic para procesarlo. No se usa para entrenar modelos.",
+    "consentButton": "Dar permiso y continuar",
+    "privacy": "Más información",
+    "loading": "Pensando…",
+    "errors": {
+      "unauthenticated": "Tu sesión ha caducado. Vuelve a entrar.",
+      "not_ready": "Completa tu cuenta antes de usar la IA.",
+      "no_pro": "Necesitas el plan Pro.",
+      "no_consent": "Activa el permiso de IA en tu perfil.",
+      "too_large": "El texto es demasiado largo.",
+      "invalid": "Revisa los datos enviados.",
+      "quota_daily": "Has llegado al límite diario de usos de IA. Vuelve mañana.",
+      "quota_minute": "Demasiadas peticiones seguidas. Espera un minuto.",
+      "ai_unavailable": "La IA no está disponible ahora mismo.",
+      "ai_refused": "La IA no ha podido responder a esta petición.",
+      "ai_busy": "La IA está muy ocupada. Inténtalo en unos minutos.",
+      "ai_failed": "No se ha podido completar. Inténtalo de nuevo.",
+      "not_found": "No hay contenido suficiente para esto.",
+      "network": "Sin conexión. Revisa tu red."
+    },
+    "consent": {
+      "title": "Inteligencia artificial",
+      "label": "Permito que, al usar funciones de IA, el contenido necesario se envíe a Anthropic para procesarlo.",
+      "detail": "Solo se envía cuando pulsas un botón de IA. Puedes retirar el permiso cuando quieras.",
+      "privacy": "Política de privacidad"
+    },
+    "note": {
+      "title": "Estudiar con IA",
+      "summarize": "Resumir",
+      "quiz": "Preguntas tipo test",
+      "flashcards": "Crear flashcards",
+      "correct": "¡Correcto!",
+      "wrong": "No es esa.",
+      "score": "Has acertado {score} de {total}.",
+      "keepCard": "Incluir «{front}»",
+      "deck": "Guardar en",
+      "saveCards": "Guardar {count, plural, one {# tarjeta} other {# tarjetas}}",
+      "noDecks": "Crea un mazo en Flashcards para guardarlas.",
+      "cardsSaved": "Tarjetas guardadas",
+      "disclaimer": "La IA puede equivocarse: revisa el resultado con tus apuntes."
+    },
+    "plan": {
+      "title": "Plan con IA",
+      "exam": "Examen",
+      "hours": "Horas de repaso",
+      "topics": "Temas (opcional)",
+      "topicsHint": "Uno por línea. Ayuda a repartir el contenido.",
+      "propose": "Proponer plan",
+      "proposal": "Plan propuesto",
+      "noRoom": "No queda hueco antes del examen.",
+      "shortfall": "Faltan {minutes} min que no caben en tu tiempo libre.",
+      "save": "Guardar este plan",
+      "saved": "Plan guardado"
+    },
+    "capture": {
+      "label": "Escribe lo que tienes pendiente, como te salga",
+      "placeholder": "El jueves entrego la práctica de redes, antes tengo que repasar el tema 3 y el lunes llamar a la secretaría…",
+      "analyze": "Convertir en tareas",
+      "keep": "Incluir «{title}»",
+      "title": "Título",
+      "date": "Fecha",
+      "high": "Alta",
+      "save": "Guardar {count, plural, one {# tarea} other {# tareas}}",
+      "none": "No he encontrado tareas en el texto.",
+      "saveError": "No se han podido guardar."
+    },
+    "reflection": {
+      "title": "Reflexión con IA",
+      "intro": "Una lectura breve y amable de tu check-in de hoy, con alguna sugerencia suave.",
+      "button": "Pedir reflexión",
+      "needCheckin": "Guarda primero tu check-in de hoy.",
+      "disclaimer": "No es consejo médico ni psicológico. Si lo estás pasando mal, habla con alguien o consulta los recursos de ayuda."
+    }
   },
   "org": {
     "nav": {
@@ -503,7 +577,13 @@
       "toInbox": "a la bandeja",
       "urgent": "prioridad alta",
       "added": "Añadida: {title}",
-      "add": "Añadir"
+      "add": "Añadir",
+      "modes": "Tipo de captura",
+      "mode": {
+        "quick": "Rápida",
+        "ai": "Con IA"
+      },
+      "savedMany": "{count, plural, one {# tarea guardada} other {# tareas guardadas}}"
     },
     "today": {
       "load": "Carga de hoy",

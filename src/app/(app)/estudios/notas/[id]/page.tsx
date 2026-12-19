@@ -14,7 +14,7 @@ import { NoteAi } from "@/features/ia/note-ai";
 export default async function NotePage({ params }: PageProps<"/estudios/notas/[id]">) {
   const { id } = await params;
   if (!/^[0-9a-f-]{36}$/.test(id)) notFound();
-  await requireReadyUser();
+  const { profile } = await requireReadyUser();
   const supabase = await createClient();
   const [{ data: note }, subjects, pro, { data: decks }] = await Promise.all([
     supabase.from("notes").select("id, title, body, subject_id").eq("id", id).maybeSingle(),
@@ -28,7 +28,7 @@ export default async function NotePage({ params }: PageProps<"/estudios/notas/[i
     <div className="flex flex-col gap-4">
       <Link href="/estudios/notas" className="text-sm text-accent hover:underline">← {t("back")}</Link>
       <Card><NoteForm key={note.id} note={note} subjects={subjects} /></Card>
-      <NoteAi noteId={note.id} pro={pro} decks={decks ?? []} />
+      <NoteAi noteId={note.id} pro={pro} consent={!!profile.ai_consent_at} decks={decks ?? []} />
       <form action={deleteNote}>
         <input type="hidden" name="id" value={note.id} />
         <SubmitButton variant="danger" size="sm">{t("delete")}</SubmitButton>
