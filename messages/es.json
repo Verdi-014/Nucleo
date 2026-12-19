@@ -134,12 +134,32 @@
     "planPro": "Pro"
   },
   "weekdays": {
-    "short": ["L", "M", "X", "J", "V", "S", "D"],
-    "long": ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"]
+    "short": [
+      "L",
+      "M",
+      "X",
+      "J",
+      "V",
+      "S",
+      "D"
+    ],
+    "long": [
+      "Lunes",
+      "Martes",
+      "Miércoles",
+      "Jueves",
+      "Viernes",
+      "Sábado",
+      "Domingo"
+    ]
   },
   "home": {
     "greeting": "Hola, {name}",
-    "greetingAnon": "Hola"
+    "greetingAnon": "Hola",
+    "weekProgress": "Tu semana por áreas",
+    "showFlat": "Ver formas planas",
+    "show3d": "Ver en 3D",
+    "areaLink": "{area}: {percent}% de tu semana. Ir a {area}."
   },
   "legal": {
     "privacy": "Política de privacidad",
@@ -164,5 +184,67 @@
     "uniDesc": "Muchos centros tienen servicio de orientación o atención psicológica gratuita para estudiantes.",
     "disclaimer": "Núcleo no es un servicio de emergencias ni sustituye a profesionales sanitarios.",
     "call": "Llamar al {number}"
+  },
+  "today": {
+    "title": "Tu día",
+    "adaptations": "Cómo se adapta hoy tu plan",
+    "priorities": "{count, plural, =0 {Prioridades de hoy} one {Tu prioridad de hoy} other {Tus # prioridades de hoy}}",
+    "noPriorities": "Nada urgente por ahora.",
+    "addTask": "Añadir una tarea",
+    "urgent": "Urgente",
+    "capacity": "Capacidad de hoy: {minutes} min · estudio sugerido: {study} min",
+    "checkinTitle": "¿Cómo estás hoy?",
+    "nextExam": "Próximo examen",
+    "examIn": "{days, plural, one {Mañana} other {En # días}}",
+    "examToday": "Hoy",
+    "noExams": "Sin exámenes próximos.",
+    "streak": "Racha",
+    "streakDays": "{days, plural, one {# día} other {# días}}",
+    "streakHint": "Un día suelto sin actividad no la rompe.",
+    "rules": {
+      "lowEnergy": "Hoy te propongo menos carga ({percent} % de tu tiempo libre) y solo lo urgente, porque has dormido poco o tienes la energía o el ánimo bajos.",
+      "highLoad": "Llevas varios días con estrés alto: activo el modo carga alta, con menos bloques y más pausas.",
+      "examSoon": "{title} es en {days, plural, =0 {hoy} one {# día} other {# días}}: te sugiero {minutes} min de estudio.",
+      "breaks": "Hace días que no haces una pausa activa. ¿Tres minutos para moverte?",
+      "sundayReview": "Es domingo: buen momento para la revisión semanal de 2 minutos.",
+      "sundayOverload": "La próxima semana tiene más horas previstas que tiempo libre. Revísala con calma."
+    },
+    "rulesCta": {
+      "highLoad": "Respirar un minuto",
+      "breaks": "Hacer una pausa",
+      "sundayReview": "Empezar revisión",
+      "sundayOverload": "Ver revisión",
+      "examSoon": "Empezar Pomodoro"
+    }
+  },
+  "checkin": {
+    "energy": "Energía",
+    "mood": "Ánimo",
+    "stress": "Estrés",
+    "low": "Baja",
+    "high": "Alta",
+    "stressLow": "Poco",
+    "stressHigh": "Mucho",
+    "sleepQuestion": "Horas de sueño",
+    "save": "Guardar",
+    "edit": "Editar",
+    "summary": "Energía {energy}/5 · Ánimo {mood}/5",
+    "sleepSummary": "{hours} h de sueño"
+  },
+  "crisis": {
+    "title": "No tienes que pasar por esto solo",
+    "body": "Lo que has escrito suena muy duro. Si piensas en hacerte daño, habla ahora con alguien: la línea 024 atiende 24 horas, es gratuita y confidencial. Si hay peligro inmediato, llama al 112.",
+    "call024": "Llamar al 024",
+    "more": "Más recursos de ayuda"
+  },
+  "tasks": {
+    "markDone": "Marcar «{title}» como hecha",
+    "markUndone": "Marcar «{title}» como pendiente"
+  },
+  "errors": {
+    "generic": "Algo no ha ido bien. Inténtalo de nuevo.",
+    "invalid": "Revisa los datos del formulario.",
+    "notFound": "No lo encontramos.",
+    "flashcardLimit": "Has llegado al límite de flashcards del plan gratuito. Hazte Pro para tenerlas ilimitadas."
   }
 }
