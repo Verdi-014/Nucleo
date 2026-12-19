@@ -140,6 +140,12 @@ create table public.study_blocks (
 select public._owner_policy('public.study_blocks');
 create index study_blocks_user_date_idx on public.study_blocks (user_id, date);
 
+-- Búsqueda en español sin distinguir tildes ("energia" encuentra "energía")
+create extension if not exists unaccent with schema extensions;
+create text search configuration public.es_unaccent (copy = pg_catalog.spanish);
+alter text search configuration public.es_unaccent
+  alter mapping for hword, hword_part, word with extensions.unaccent, spanish_stem;
+
 create table public.notes (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null default auth.uid() references auth.users (id) on delete cascade,
@@ -147,8 +153,8 @@ create table public.notes (
   title text not null check (char_length(title) between 1 and 120),
   body text not null default '' check (char_length(body) <= 50000),
   search tsvector generated always as (
-    setweight(to_tsvector('spanish', coalesce(title, '')), 'A') ||
-    setweight(to_tsvector('spanish', coalesce(body, '')), 'B')
+    setweight(to_tsvector('public.es_unaccent'::regconfig, coalesce(title, '')), 'A') ||
+    setweight(to_tsvector('public.es_unaccent'::regconfig, coalesce(body, '')), 'B')
   ) stored,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),

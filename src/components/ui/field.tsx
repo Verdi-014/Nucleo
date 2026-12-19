@@ -7,8 +7,8 @@ import { createContext, useContext, type InputHTMLAttributes, type ReactNode, ty
 /** El Field informa al control de qué texto de ayuda/error lo describe. */
 const DescribedBy = createContext<string | undefined>(undefined);
 
-export const inputClass =
-  "w-full h-11 rounded-lg border border-border-strong bg-surface px-3 text-[15px] text-fg placeholder:text-muted focus-visible:outline-2 focus-visible:outline-accent aria-[invalid=true]:border-danger";
+import { inputClass } from "./styles";
+export { inputClass };
 
 export function Field({
   label,

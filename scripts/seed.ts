@@ -21,10 +21,10 @@ const today = todayISO();
 const d = (n: number) => addDays(today, n);
 const ts = (n: number, hour = 18) => new Date(`${d(n)}T${String(hour).padStart(2, "0")}:00:00+01:00`).toISOString();
 
-async function must<T>(p: PromiseLike<{ data: T; error: unknown }>, what: string): Promise<T> {
+async function must<T>(p: PromiseLike<{ data: T; error: unknown }>, what: string): Promise<NonNullable<T>> {
   const { data, error } = await p;
   if (error) throw new Error(`${what}: ${JSON.stringify(error)}`);
-  return data;
+  return data as NonNullable<T>;
 }
 
 async function main() {
