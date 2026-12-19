@@ -28,7 +28,12 @@ export default function TerminosEs() {
       <h2>Uso aceptable</h2>
       <p>No uses Núcleo para actividades ilegales ni intentes acceder a datos de otras personas.</p>
       <h2>IA</h2>
-      <p>Las sugerencias generadas por IA pueden contener errores. Revísalas antes de usarlas.</p>
+      <p>
+        Las funciones de IA requieren tu consentimiento, tienen un límite de usos diario y pueden contener errores:
+        revisa sus propuestas antes de guardarlas. No sustituyen a tu profesorado ni a ningún profesional sanitario.
+      </p>
+      <h2>Baja</h2>
+      <p>Puedes exportar tus datos y borrar tu cuenta en cualquier momento desde Perfil → Mis datos.</p>
       <h2>Responsabilidad</h2>
       <p>Prestamos el servicio con diligencia, pero no garantizamos que esté libre de interrupciones.</p>
       <h2>Cambios</h2>

@@ -81,7 +81,6 @@ export function AreaScene({ progress, reducedMotion }: { progress: Record<AreaKe
             type="button"
             onClick={toggle}
             className="flex items-center gap-1.5 rounded-md px-2 py-1 text-xs text-muted hover:bg-surface-2 hover:text-fg"
-            aria-pressed={mode === "flat"}
           >
             {mode === "3d" ? <Square className="size-3.5" aria-hidden /> : <Box className="size-3.5" aria-hidden />}
             {mode === "3d" ? t("showFlat") : t("show3d")}

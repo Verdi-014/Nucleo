@@ -87,7 +87,8 @@
       "birthdate": "Escribe una fecha de nacimiento válida.",
       "name": "Máximo 60 caracteres.",
       "rateLimited": "Demasiados intentos. Espera unos minutos."
-    }
+    },
+    "accountDeleted": "Tu cuenta y todos tus datos se han borrado. Gracias por haber usado Núcleo."
   },
   "guardian": {
     "title": "Consentimiento parental",
@@ -932,5 +933,69 @@
     "needMoreData": "Necesito unos días más de datos.",
     "noData": "Sin datos todavía.",
     "caveat": "Son patrones de tus propios registros, no conclusiones médicas."
+  },
+  "billing": {
+    "title": "Suscripción",
+    "back": "Volver al perfil",
+    "current": "Tu plan",
+    "manage": "Gestionar suscripción",
+    "renewsOn": "se renueva el {date}",
+    "endsOn": "termina el {date} (no se renovará)",
+    "pastDue": "pago pendiente",
+    "free": {
+      "name": "Gratis",
+      "features": [
+        "Organización: Hoy, tareas, semana y revisión",
+        "Hábitos, check-ins, respiración y pausas activas",
+        "Pomodoro, asignaturas, evaluaciones y notas",
+        "Plan de repaso automático (sin IA)",
+        "Hasta {limit} flashcards"
+      ]
+    },
+    "pro": {
+      "name": "Pro",
+      "price": "{monthly}/mes o {yearly}/año",
+      "features": [
+        "Todo lo del plan gratuito",
+        "IA: resúmenes, preguntas tipo test y flashcards de tus apuntes",
+        "IA: plan de estudio, captura inteligente y reflexión del check-in",
+        "Flashcards ilimitadas (más de {limit})",
+        "Estadísticas avanzadas"
+      ]
+    },
+    "subscribeMonthly": "Mensual · {price}",
+    "subscribeYearly": "Anual · {price}",
+    "notConfigured": "Los pagos no están configurados en este entorno.",
+    "state": {
+      "ok": "¡Gracias! Tu suscripción se activará en unos segundos.",
+      "cancelado": "Has cancelado el pago. No se ha cobrado nada.",
+      "error": "No se ha podido iniciar el pago. Inténtalo más tarde.",
+      "no-configurado": "Los pagos no están disponibles ahora mismo.",
+      "ya-pro": "Ya tienes una suscripción activa."
+    },
+    "legal": "Pago seguro con Stripe. Puedes cancelar cuando quieras desde «Gestionar suscripción»; seguirás siendo Pro hasta el final del periodo pagado.",
+    "terms": "Términos"
+  },
+  "data": {
+    "title": "Mis datos",
+    "back": "Volver al perfil",
+    "export": {
+      "title": "Exportar mis datos",
+      "body": "Descarga en un archivo JSON todo lo que has guardado en Núcleo: perfil, estudios, tareas, check-ins, salud, hábitos y diario.",
+      "button": "Descargar JSON"
+    },
+    "delete": {
+      "title": "Borrar mi cuenta",
+      "body": "Se borrarán para siempre tu cuenta y todos tus datos, y se cancelará tu suscripción si la tienes. No se puede deshacer. Te recomendamos exportar tus datos antes.",
+      "confirmLabel": "Escribe BORRAR para confirmar",
+      "button": "Borrar mi cuenta y mis datos",
+      "error": {
+        "confirmar": "Escribe BORRAR para confirmar.",
+        "pago": "No se ha podido cancelar la suscripción. Inténtalo de nuevo o escríbenos.",
+        "borrar": "No se ha podido borrar la cuenta. Inténtalo de nuevo."
+      }
+    },
+    "rights": "También puedes ejercer tus derechos de acceso, rectificación, oposición y limitación.",
+    "privacy": "Política de privacidad"
   }
 }

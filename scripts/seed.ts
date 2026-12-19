@@ -1,7 +1,9 @@
 /**
  * Datos de ejemplo para ver Núcleo con contenido.
  *   pnpm seed
- * Crea (o recrea) el usuario demo@nucleo.test / nucleo1234 con datos relativos a hoy.
+ * Crea (o recrea) dos usuarios con datos relativos a hoy (contraseña nucleo1234):
+ *   demo@nucleo.test  plan gratuito
+ *   pro@nucleo.test   plan Pro (suscripción de prueba sin Stripe) y consentimiento de IA dado
  * Usa la clave secreta: SOLO para desarrollo/local.
  */
 import { createClient } from "@supabase/supabase-js";
@@ -15,6 +17,7 @@ if (!/127\.0\.0\.1|localhost/.test(url) && process.env.SEED_ALLOW_REMOTE !== "1"
 }
 
 const EMAIL = process.env.SEED_EMAIL ?? "demo@nucleo.test";
+const PRO_EMAIL = process.env.SEED_PRO_EMAIL ?? "pro@nucleo.test";
 const PASSWORD = process.env.SEED_PASSWORD ?? "nucleo1234";
 const admin = createClient(url, secret, { auth: { persistSession: false } });
 const today = todayISO();
@@ -27,7 +30,7 @@ async function must<T>(p: PromiseLike<{ data: T; error: unknown }>, what: string
   return data as NonNullable<T>;
 }
 
-async function main() {
+async function seedUser(EMAIL: string, pro: boolean) {
   // Borra el usuario demo si existe (sus datos caen en cascada)
   const { data: list } = await admin.auth.admin.listUsers({ perPage: 1000 });
   const existing = list?.users.find((u) => u.email === EMAIL);
@@ -44,7 +47,17 @@ async function main() {
   const ins = (table: string, rows: object[]) => admin.from(table).insert(rows, { defaultToNull: false });
   const own = <T extends object>(rows: T[]) => rows.map((r) => ({ user_id: uid, ...r }));
 
-  await must(admin.from("profiles").update({ weekly_goals: { studyHours: 12, activeBreaks: 5, sleepHours: 8 } }).eq("id", uid), "profile");
+  await must(admin.from("profiles").update({
+    weekly_goals: { studyHours: 12, activeBreaks: 5, sleepHours: 8 },
+    ...(pro ? { display_name: "Sam", ai_consent_at: new Date().toISOString() } : {}),
+  }).eq("id", uid), "profile");
+  if (pro) {
+    // Suscripción ficticia para probar Pro sin Stripe (no tiene cliente real: el portal no funcionará).
+    await must(admin.from("subscriptions").upsert({
+      user_id: uid, status: "active", stripe_customer_id: `cus_seed_${uid.slice(0, 8)}`, stripe_subscription_id: `sub_seed_${uid.slice(0, 8)}`,
+      current_period_end: new Date(Date.now() + 30 * 86_400_000).toISOString(), cancel_at_period_end: false,
+    }), "subscription");
+  }
 
   // ── Estudios ──
   const subjects = await must(
@@ -155,7 +168,13 @@ async function main() {
     { date: d(-1), body: "Algo cansado. Mañana intento acostarme antes." },
   ])), "journal");
 
-  console.log(`✓ Seed listo. Entra con ${EMAIL} / ${PASSWORD}`);
+  console.log(`✓ ${EMAIL} / ${PASSWORD}${pro ? " (Pro)" : ""}`);
+}
+
+async function main() {
+  await seedUser(EMAIL, false);
+  await seedUser(PRO_EMAIL, true);
+  console.log("✓ Seed listo.");
 }
 
 main().catch((e) => {

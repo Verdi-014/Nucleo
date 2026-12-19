@@ -17,6 +17,7 @@ export default async function SignInPage({ searchParams }: PageProps<"/entrar">)
         <p className="mt-1 text-sm text-muted">{t("signIn.subtitle")}</p>
       </div>
       {sp.error === "auth" && <Alert tone="error">{t("reset.expired")}</Alert>}
+      {sp.cuenta === "borrada" && <Alert tone="success">{t("accountDeleted")}</Alert>}
       <GoogleButton next={next} />
       <div className="flex items-center gap-3 text-xs text-muted">
         <span className="h-px flex-1 bg-border" />

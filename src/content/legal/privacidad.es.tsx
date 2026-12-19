@@ -20,7 +20,7 @@ export default function PrivacidadEs() {
         <li><strong>Cuenta</strong>: correo, contraseña cifrada (hash) o identificador de Google, nombre opcional y fecha de nacimiento (solo para comprobar si necesitas el permiso de un tutor). Base: ejecución del contrato.</li>
         <li><strong>Contenido de estudio y organización</strong>: asignaturas, evaluaciones, tareas, notas, flashcards y sesiones Pomodoro. Base: ejecución del contrato.</li>
         <li><strong>Datos de bienestar</strong> (categoría especial, art. 9 RGPD): sueño, agua, comidas, movimiento, hábitos, ánimo, estrés, energía y diario. Solo los que tú decidas registrar. Base: tu <strong>consentimiento explícito</strong>, que das al registrarte y puedes retirar en cualquier momento.</li>
-        <li><strong>Pagos</strong> (plan Pro): los gestiona Stripe. Nosotros solo guardamos el estado de la suscripción; nunca vemos los datos de tu tarjeta.</li>
+        <li><strong>Pagos</strong> (plan Pro): los gestiona Stripe. Le facilitamos tu correo y un identificador interno; nosotros solo guardamos el estado de la suscripción. Nunca vemos los datos de tu tarjeta.</li>
       </ul>
 
       <h2>Menores de 14 años</h2>
@@ -30,12 +30,23 @@ export default function PrivacidadEs() {
         todos sus datos. El tutor puede retirar el consentimiento escribiéndonos.
       </p>
 
-      <h2>Funciones de inteligencia artificial</h2>
+      <h2 id="ia">Funciones de inteligencia artificial</h2>
       <p>
-        Solo si tienes el plan Pro y usas una función de IA, enviamos el texto necesario para esa petición concreta a
-        Anthropic (proveedor del modelo Claude), que actúa como encargado del tratamiento. Para la reflexión sobre tu
-        check-in te pedimos un consentimiento aparte, porque implica datos de bienestar. No enviamos datos a terceros en
-        ningún otro caso. La IA nunca diagnostica ni da consejo médico.
+        Las funciones de IA son opcionales y solo están en el plan Pro. Antes de usarlas te pedimos un consentimiento
+        específico, que puedes retirar en Perfil en cualquier momento. Solo cuando pulsas un botón de IA enviamos a
+        Anthropic (proveedor del modelo Claude, que actúa como encargado del tratamiento) el contenido mínimo necesario
+        para esa petición:
+      </p>
+      <ul>
+        <li>Resumen, preguntas o flashcards: el título y el texto de la nota elegida.</li>
+        <li>Plan de estudio: el examen, las horas, los temas que escribas y los minutos libres de cada día.</li>
+        <li>Captura inteligente: el texto que escribes y la fecha de hoy.</li>
+        <li>Reflexión del check-in: los valores de hoy (ánimo, energía, estrés), tu nota y la media de los días anteriores. Si la nota contiene señales de riesgo, <strong>no se envía nada</strong> y te mostramos recursos de ayuda.</li>
+      </ul>
+      <p>
+        Según las condiciones comerciales de Anthropic, este contenido no se usa para entrenar sus modelos. Guardamos solo
+        el número de usos diarios para aplicar el límite. Fuera de estos casos, <strong>nunca</strong> enviamos tus datos de
+        salud ni tu contenido a terceros. La IA no diagnostica ni da consejo médico y puede equivocarse.
       </p>
 
       <h2>Encargados del tratamiento</h2>
@@ -55,8 +66,24 @@ export default function PrivacidadEs() {
         los registros técnicos (logs).
       </p>
 
+      <h2>Registros técnicos</h2>
+      <p>
+        Los registros del servidor contienen solo eventos y metadatos técnicos (por ejemplo, «error al guardar»). Nunca
+        incluyen notas, check-ins, datos de salud, diario ni el contenido enviado a la IA o recibido de ella.
+      </p>
+
+      <h2>Cookies y almacenamiento local</h2>
+      <p>
+        Solo usamos cookies técnicas imprescindibles: la de sesión (para mantenerte conectado) y la de idioma. El tema y la
+        preferencia de animación se guardan en tu navegador. No usamos cookies de analítica ni de publicidad.
+      </p>
+
       <h2>Conservación</h2>
-      <p>Mientras mantengas la cuenta. Al borrarla eliminamos tus datos de forma inmediata, salvo lo que la ley obligue a conservar (por ejemplo, facturas).</p>
+      <p>
+        Mientras mantengas la cuenta. Al borrarla desde Perfil → Mis datos eliminamos tus datos de forma inmediata y
+        pedimos a Stripe que borre tu ficha de cliente (lo que cancela la suscripción), salvo lo que la ley obligue a
+        conservar (por ejemplo, facturas, que custodia Stripe).
+      </p>
 
       <h2>Tus derechos</h2>
       <p>

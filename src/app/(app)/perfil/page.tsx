@@ -6,12 +6,14 @@ import { GoalsForm, PreferencesForm } from "@/features/perfil/forms";
 import { SignOutButton } from "@/features/auth/sign-out-button";
 import { AiConsentToggle } from "@/features/perfil/ai-consent";
 import { requireReadyUser } from "@/lib/auth/session";
+import { isPro } from "@/lib/auth/plan";
 
 export const metadata = { title: "Perfil" };
 
 export default async function ProfilePage() {
   const { user, profile } = await requireReadyUser();
   const t = await getTranslations();
+  const pro = await isPro();
   return (
     <>
       <PageHeader title={t("profile.title")} subtitle={user.email ?? undefined} />
@@ -39,20 +41,20 @@ export default async function ProfilePage() {
             <dt className="text-muted">{t("profile.email")}</dt>
             <dd>{user.email}</dd>
             <dt className="text-muted">{t("profile.subscription")}</dt>
-            <dd>{t("profile.plan", { plan: t("profile.planFree") })}</dd>
+            <dd>{t("profile.plan", { plan: pro ? t("profile.planPro") : t("profile.planFree") })}</dd>
           </dl>
           <ul className="flex flex-col divide-y divide-border border-y border-border text-sm">
             {[
-              { icon: Sparkles, label: t("profile.subscription"), phase: 7 },
-              { icon: Download, label: t("profile.exportData"), phase: 7 },
-              { icon: Trash2, label: t("profile.deleteAccount"), phase: 7 },
-            ].map(({ icon: Icon, label, phase }) => (
-              <li key={label} className="flex items-center justify-between gap-3 py-3">
-                <span className="flex items-center gap-3">
+              { href: "/perfil/suscripcion", icon: Sparkles, label: t("profile.subscription") },
+              { href: "/perfil/datos", icon: Download, label: t("profile.exportData") },
+              { href: "/perfil/datos", icon: Trash2, label: t("profile.deleteAccount") },
+            ].map(({ href, icon: Icon, label }) => (
+              <li key={label}>
+                <Link href={href} className="flex items-center gap-3 py-3 hover:text-accent">
                   <Icon className="size-4 text-muted" strokeWidth={1.75} aria-hidden />
-                  {label}
-                </span>
-                <span className="text-xs text-muted">{t("app.comingSoon", { phase })}</span>
+                  <span className="flex-1">{label}</span>
+                  <ChevronRight className="size-4 text-muted" aria-hidden />
+                </Link>
               </li>
             ))}
           </ul>
