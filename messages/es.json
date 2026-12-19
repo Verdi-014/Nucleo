@@ -1,0 +1,168 @@
+{
+  "app": {
+    "name": "Núcleo",
+    "tagline": "Organiza tu semana, estudia con método y cuida tu energía.",
+    "skipToContent": "Saltar al contenido",
+    "loading": "Cargando…",
+    "save": "Guardar",
+    "saved": "Guardado",
+    "cancel": "Cancelar",
+    "back": "Volver",
+    "comingSoon": "Esta sección llega en la fase {phase}.",
+    "errorGeneric": "Algo no ha ido bien. Inténtalo de nuevo en un momento."
+  },
+  "nav": {
+    "main": "Navegación principal",
+    "inicio": "Inicio",
+    "estudios": "Estudios",
+    "organizacion": "Organización",
+    "bienestar": "Bienestar",
+    "perfil": "Perfil",
+    "help": "Ayuda",
+    "signOut": "Cerrar sesión"
+  },
+  "auth": {
+    "email": "Correo electrónico",
+    "password": "Contraseña",
+    "passwordHint": "Mínimo 8 caracteres, con letras y números.",
+    "displayName": "¿Cómo quieres que te llamemos?",
+    "birthdate": "Fecha de nacimiento",
+    "birthdateHint": "La pedimos solo para saber si necesitas el permiso de un tutor (menores de 14 años en España).",
+    "guardianEmail": "Correo de tu madre, padre o tutor legal",
+    "guardianEmailHint": "Le enviaremos un enlace para que dé su consentimiento. Hasta entonces no podrás usar la app.",
+    "guardianSameEmail": "El correo del tutor tiene que ser distinto del tuyo.",
+    "under14Notice": "Como tienes menos de 14 años, la ley española (art. 7 LOPDGDD) exige que tu madre, padre o tutor legal autorice el uso de tus datos.",
+    "acceptTerms": "He leído y acepto los <terms>Términos de uso</terms> y la <privacy>Política de privacidad</privacy>.",
+    "acceptHealth": "Doy mi consentimiento explícito para que Núcleo guarde datos de bienestar que yo decida registrar (sueño, ánimo, estrés, energía y diario). Puedo retirarlo borrando esos datos o mi cuenta.",
+    "consentsRequired": "Necesitamos ambos consentimientos para crear la cuenta.",
+    "signIn": {
+      "title": "Entrar",
+      "subtitle": "Bienvenido de nuevo.",
+      "submit": "Entrar",
+      "google": "Continuar con Google",
+      "forgot": "¿Has olvidado la contraseña?",
+      "noAccount": "¿No tienes cuenta?",
+      "createOne": "Crear una",
+      "invalid": "El correo o la contraseña no son correctos.",
+      "or": "o"
+    },
+    "signUp": {
+      "title": "Crear cuenta",
+      "subtitle": "Gratis. Sin tarjeta.",
+      "submit": "Crear cuenta",
+      "haveAccount": "¿Ya tienes cuenta?",
+      "signIn": "Entrar",
+      "checkEmail": "Te hemos enviado un correo para confirmar tu cuenta. Ábrelo desde este dispositivo.",
+      "emailTaken": "Ya existe una cuenta con ese correo.",
+      "weakPassword": "La contraseña es demasiado débil."
+    },
+    "forgot": {
+      "title": "Recuperar contraseña",
+      "subtitle": "Te enviaremos un enlace para crear una nueva.",
+      "submit": "Enviar enlace",
+      "sent": "Si existe una cuenta con ese correo, recibirás un enlace en unos minutos."
+    },
+    "reset": {
+      "title": "Nueva contraseña",
+      "submit": "Guardar contraseña",
+      "done": "Contraseña actualizada.",
+      "expired": "El enlace ha caducado o no es válido. Pide uno nuevo."
+    },
+    "complete": {
+      "title": "Completa tu perfil",
+      "subtitle": "Antes de empezar necesitamos un par de datos y tu consentimiento.",
+      "submit": "Continuar"
+    },
+    "pending": {
+      "title": "Esperando el permiso de tu tutor",
+      "body": "Hemos enviado un enlace a {email}. En cuanto tu madre, padre o tutor lo confirme, podrás usar Núcleo.",
+      "resend": "Reenviar correo",
+      "resent": "Correo reenviado.",
+      "tooSoon": "Espera un par de minutos antes de reenviarlo.",
+      "check": "Ya ha confirmado"
+    },
+    "errors": {
+      "email": "Escribe un correo válido.",
+      "password": "La contraseña necesita al menos 8 caracteres, con letras y números.",
+      "birthdate": "Escribe una fecha de nacimiento válida.",
+      "name": "Máximo 60 caracteres.",
+      "rateLimited": "Demasiados intentos. Espera unos minutos."
+    }
+  },
+  "guardian": {
+    "title": "Consentimiento parental",
+    "intro": "{name} quiere usar Núcleo, una app para organizar los estudios y cuidar el bienestar. Como tiene menos de 14 años, necesitamos tu permiso.",
+    "dataTitle": "Qué datos guardaremos",
+    "dataList": "Tareas, asignaturas y notas de estudio · Hábitos y registros de bienestar que decida anotar (sueño, ánimo, estrés, energía, diario breve) · Correo y fecha de nacimiento.",
+    "noTherapy": "Núcleo no es terapia ni da diagnósticos. Nunca vendemos datos ni mostramos publicidad.",
+    "rights": "Puedes retirar el consentimiento y pedir el borrado de todos los datos en cualquier momento escribiéndonos.",
+    "readPrivacy": "Leer la política de privacidad",
+    "accept": "Doy mi consentimiento",
+    "reject": "No doy mi consentimiento",
+    "accepted": "Gracias. La cuenta ya está activa.",
+    "rejected": "Hemos borrado la cuenta y todos sus datos.",
+    "invalid": "Este enlace no es válido o ha caducado."
+  },
+  "profile": {
+    "title": "Perfil",
+    "data": "Tus datos",
+    "goals": "Objetivos semanales",
+    "studyHours": "Horas de estudio",
+    "activeBreaks": "Pausas activas",
+    "sleepHours": "Horas de sueño por noche",
+    "freeTime": "Tiempo libre por día (minutos)",
+    "freeTimeHint": "Lo usamos para avisarte si la semana está sobrecargada.",
+    "preferences": "Preferencias",
+    "theme": "Tema",
+    "themeSystem": "Automático",
+    "themeLight": "Claro",
+    "themeDark": "Oscuro",
+    "reducedMotion": "Modo sin animación",
+    "reducedMotionHint": "Muestra formas planas en Inicio y quita transiciones. Útil en dispositivos lentos.",
+    "pomodoro": "Pomodoro",
+    "workMin": "Trabajo (min)",
+    "breakMin": "Descanso (min)",
+    "language": "Idioma",
+    "account": "Cuenta",
+    "email": "Correo",
+    "stats": "Estadísticas",
+    "subscription": "Suscripción",
+    "exportData": "Exportar mis datos (JSON)",
+    "deleteAccount": "Borrar mi cuenta y mis datos",
+    "plan": "Plan actual: {plan}",
+    "planFree": "Gratuito",
+    "planPro": "Pro"
+  },
+  "weekdays": {
+    "short": ["L", "M", "X", "J", "V", "S", "D"],
+    "long": ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"]
+  },
+  "home": {
+    "greeting": "Hola, {name}",
+    "greetingAnon": "Hola"
+  },
+  "legal": {
+    "privacy": "Política de privacidad",
+    "terms": "Términos de uso",
+    "notTherapy": "Núcleo no es terapia ni ofrece diagnósticos. Si lo estás pasando mal, busca ayuda profesional.",
+    "helpResources": "Recursos de ayuda"
+  },
+  "help": {
+    "title": "Recursos de ayuda",
+    "intro": "Si estás en peligro o piensas en hacerte daño, no estás solo. Llama ahora: hay personas preparadas para escucharte, de forma gratuita y confidencial.",
+    "emergency": "Emergencias",
+    "emergencyDesc": "Si hay riesgo inmediato para tu vida o la de otra persona.",
+    "suicide": "Línea de atención a la conducta suicida",
+    "suicideDesc": "24 horas, gratuita y confidencial. También por chat.",
+    "esperanza": "Teléfono de la Esperanza",
+    "esperanzaDesc": "Apoyo emocional en crisis, 24 horas.",
+    "anar": "Fundación ANAR (niños y adolescentes)",
+    "anarDesc": "Para menores de edad y sus familias, 24 horas.",
+    "violencia": "Violencia de género",
+    "violenciaDesc": "No deja rastro en la factura. 24 horas.",
+    "uni": "Tu universidad o instituto",
+    "uniDesc": "Muchos centros tienen servicio de orientación o atención psicológica gratuita para estudiantes.",
+    "disclaimer": "Núcleo no es un servicio de emergencias ni sustituye a profesionales sanitarios.",
+    "call": "Llamar al {number}"
+  }
+}

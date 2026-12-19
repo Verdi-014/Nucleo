@@ -1,0 +1,13 @@
+{
+  "app": {
+    "tagline": "Plan your week, study with method and look after your energy.",
+    "skipToContent": "Skip to content"
+  },
+  "nav": {
+    "inicio": "Home",
+    "estudios": "Study",
+    "organizacion": "Planner",
+    "bienestar": "Wellbeing",
+    "perfil": "Profile"
+  }
+}
