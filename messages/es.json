@@ -429,5 +429,163 @@
   "ai": {
     "proOnly": "Resumir, generar preguntas y flashcards con IA está en el plan Pro.",
     "seePro": "Ver Pro"
+  },
+  "org": {
+    "nav": {
+      "title": "Organización",
+      "today": "Hoy",
+      "tasks": "Tareas",
+      "week": "Semana",
+      "review": "Revisión"
+    },
+    "form": {
+      "title": "Tarea",
+      "titlePlaceholder": "¿Qué tienes que hacer?",
+      "due": "Fecha",
+      "priority": "Prioridad",
+      "prio3": "Alta",
+      "prio2": "Normal",
+      "prio1": "Baja",
+      "estimate": "Estimación (min)",
+      "subject": "Asignatura",
+      "repeat": "Repetir",
+      "freq": {
+        "none": "No se repite",
+        "daily": "Cada día",
+        "weekly": "Cada semana",
+        "monthly": "Cada mes"
+      },
+      "weekdays": "Días de la semana",
+      "notes": "Notas",
+      "save": "Guardar cambios",
+      "create": "Añadir tarea",
+      "subtask": "Nueva subtarea",
+      "subtaskPlaceholder": "Añadir subtarea…",
+      "add": "Añadir"
+    },
+    "due": {
+      "overdue": "{days, plural, one {Venció ayer} other {Venció hace # días}}",
+      "today": "Hoy",
+      "tomorrow": "Mañana"
+    },
+    "task": {
+      "high": "Prioridad alta",
+      "minutes": "{minutes} min",
+      "repeat": {
+        "daily": "Diaria",
+        "weekly": "Semanal",
+        "monthly": "Mensual"
+      },
+      "subtasks": "{done}/{total} subtareas",
+      "subtasksLabel": "Subtareas",
+      "pinned": "Fijada hoy",
+      "pin": "Fijar «{title}» como prioridad de hoy",
+      "unpin": "Quitar «{title}» de las prioridades de hoy",
+      "pinShort": "Fijar en Hoy",
+      "unpinShort": "Quitar de Hoy",
+      "delete": "Eliminar «{title}»",
+      "details": "Subtareas y edición",
+      "triage": "Decidir cuándo hacer «{title}»",
+      "when": {
+        "today": "Hoy",
+        "tomorrow": "Mañana",
+        "week": "Esta semana",
+        "none": "Sin fecha"
+      }
+    },
+    "capture": {
+      "open": "Captura rápida",
+      "title": "Captura rápida",
+      "close": "Cerrar",
+      "label": "Escribe la tarea",
+      "placeholder": "Entregar práctica el viernes !",
+      "hint": "Entiende «hoy», «mañana», «el viernes», «15/1» y «!» o «urgente» para prioridad alta. Sin fecha, va a la bandeja.",
+      "toInbox": "a la bandeja",
+      "urgent": "prioridad alta",
+      "added": "Añadida: {title}",
+      "add": "Añadir"
+    },
+    "today": {
+      "load": "Carga de hoy",
+      "loadValue": "{planned} previstos · {free} libres",
+      "overToday": "Hoy tienes {extra} más de lo que cabe. Mueve algo a otro día o quita lo que no sea urgente.",
+      "overWeek": "Esta semana hay {planned} previstos para {free} libres.",
+      "seeWeek": "Ver semana",
+      "inbox": "{count, plural, one {# tarea en la bandeja} other {# tareas en la bandeja}}",
+      "triage": "Organizar",
+      "overdue": "Atrasadas",
+      "todayTasks": "Para hoy",
+      "noTasks": "Nada previsto para hoy.",
+      "addForToday": "Añadir tarea para hoy",
+      "study": "Estudio de hoy",
+      "plan": "Plan de examen",
+      "noStudy": "Sin bloques de estudio hoy."
+    },
+    "tasks": {
+      "filters": "Filtrar tareas",
+      "filter": {
+        "pendientes": "Pendientes",
+        "bandeja": "Bandeja",
+        "hechas": "Hechas"
+      },
+      "bySubject": "Filtrar por asignatura",
+      "allSubjects": "Todas",
+      "inboxHint": "Lo que capturas sin fecha llega aquí. Decide cuándo hacerlo con un toque.",
+      "group": {
+        "overdue": "Atrasadas",
+        "today": "Hoy",
+        "next7": "Próximos 7 días",
+        "later": "Más adelante",
+        "noDate": "Sin fecha",
+        "pendientes": "Pendientes",
+        "bandeja": "Bandeja",
+        "hechas": "Hechas (últimos 30 días)"
+      },
+      "empty": {
+        "pendientes": "No tienes tareas pendientes.",
+        "bandeja": "La bandeja está vacía.",
+        "hechas": "Aún no has completado tareas este mes."
+      },
+      "new": "Nueva tarea"
+    },
+    "week": {
+      "prev": "Semana anterior",
+      "next": "Semana siguiente",
+      "range": "{from} – {to}",
+      "thisWeek": "Volver a esta semana",
+      "load": "Carga de la semana",
+      "loadValue": "{planned} previstos · {free} libres",
+      "overloaded": "Semana sobrecargada: hay {extra} más de lo que cabe en tu tiempo libre. Prioriza, aplaza o pide ayuda.",
+      "dayLoad": "Carga del {day}",
+      "dayValue": "{planned} / {free} min",
+      "block": "{minutes} min {topic}",
+      "empty": "Libre",
+      "freeHint": "El tiempo libre de cada día se configura en tu perfil.",
+      "editFree": "Editar"
+    },
+    "review": {
+      "intro": "Dos minutos para cerrar la semana y preparar la siguiente.",
+      "thisWeek": "Esta semana",
+      "done": "Tareas hechas",
+      "pending": "Pendientes",
+      "studied": "Estudio",
+      "mood": "Ánimo medio",
+      "nextWeek": "La semana que viene",
+      "openNext": "Abrir semana",
+      "nextLoad": "{planned} previstos para {free} de tiempo libre.",
+      "overloaded": "Está sobrecargada. Elige qué aplazar o repartir antes de que empiece.",
+      "balanced": "Cabe en tu tiempo libre.",
+      "questions": "Tres preguntas",
+      "q": {
+        "wentWell": "¿Qué ha ido bien?",
+        "change": "¿Qué cambiarías?",
+        "focus": "¿Cuál es tu foco para la semana que viene?"
+      },
+      "save": "Guardar revisión",
+      "saved": "Revisión guardada",
+      "past": "Revisiones anteriores",
+      "weekOf": "Semana del {date}",
+      "focusWas": "Foco: {focus}"
+    }
   }
 }

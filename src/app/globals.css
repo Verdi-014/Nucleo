@@ -128,10 +128,10 @@ body {
 
 /* Padding inferior en móvil para no tapar contenido con la barra de navegación */
 .pb-safe-nav {
-  padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+  padding-bottom: calc(9.5rem + env(safe-area-inset-bottom));
 }
 @media (min-width: 768px) {
   .pb-safe-nav {
-    padding-bottom: 2rem;
+    padding-bottom: 7rem;
   }
 }
